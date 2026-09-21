@@ -160,7 +160,6 @@ export function FeaturedProject() {
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    priority
                   />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-secondary/80 to-background/60 p-8">

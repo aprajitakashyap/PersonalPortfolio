@@ -60,6 +60,12 @@
     font-family: var(--font-inter);
     line-height: 1.6;
   }
+
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      cursor: none;
+    }
+  }
 }
 
 @layer utilities {

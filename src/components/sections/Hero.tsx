@@ -19,22 +19,22 @@ export const Hero = () => {
   const headlineAccent = headlineMatch?.[2]?.trimStart();
 
   const containerVariants = {
-    hidden: { opacity: prefersReducedMotion ? 1 : 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: prefersReducedMotion
         ? {}
         : {
-            staggerChildren: 0.1,
-            delayChildren: 0.05,
+            staggerChildren: 0.08,
+            delayChildren: 0.02,
           },
     },
   };
 
   const itemVariants = {
     hidden: {
-      opacity: prefersReducedMotion ? 1 : 0,
-      y: prefersReducedMotion ? 0 : 18,
+      opacity: 1,
+      y: 0,
     },
     visible: {
       opacity: 1,
@@ -54,12 +54,13 @@ export const Hero = () => {
         <motion.div
           className="relative flex flex-col lg:block"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           <motion.div
             className="relative z-10 flex w-full flex-col items-center text-center lg:w-[60%] lg:items-start lg:text-left"
             variants={containerVariants}
+            initial={false}
           >
             <motion.div variants={itemVariants} className="w-full">
               <div className="max-w-2xl space-y-3 sm:space-y-4">
@@ -147,8 +148,7 @@ export const Hero = () => {
               </motion.div>
             ) : null}
           </motion.div>
-          <motion.div
-            variants={itemVariants}
+          <div
             className="pointer-events-none relative z-0 mt-8 flex w-full justify-center mix-blend-multiply lg:absolute lg:-bottom-16 lg:-right-16 lg:mt-0 lg:block lg:w-[600px] xl:-bottom-24 xl:-right-32 xl:w-[750px] 2xl:-right-40 2xl:w-[850px]"
           >
             {/* Floating sketch portrait — absolute, bleeds off edge */}
@@ -161,9 +161,10 @@ export const Hero = () => {
                 sizes="(min-width: 1536px) 850px, (min-width: 1280px) 750px, (min-width: 1024px) 600px, 100vw"
                 className="h-auto w-full object-contain object-bottom"
                 priority
+                fetchPriority="high"
               />
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       </Container>
     </Section>
