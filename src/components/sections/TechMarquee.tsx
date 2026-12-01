@@ -13,14 +13,9 @@ type TechMarqueeProps = {
 
 function TechItem({ name }: { name: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 px-5">
-      <span
-        className="h-1 w-1 rounded-full bg-accent-secondary/50"
-        aria-hidden="true"
-      />
-      <span className="font-geist text-sm font-medium tracking-[0.04em] text-text-secondary">
-        {name}
-      </span>
+    <span className="inline-flex items-center gap-3 px-4">
+      <span className="h-1 w-1 bg-accent-primary/50" aria-hidden="true" />
+      <span className="meta text-text-muted">{name}</span>
     </span>
   );
 }
@@ -39,7 +34,7 @@ export function TechMarquee({
   return (
     <div
       ref={ref}
-      className={cn("overflow-hidden border-y border-border/60 bg-secondary/20 py-5", className)}
+      className={cn("overflow-hidden border-y border-border/70 bg-background-secondary/30 py-4", className)}
       role="region"
       aria-label="Technologies I work with"
     >
@@ -55,7 +50,7 @@ export function TechMarquee({
             {items.map((name) => (
               <span
                 key={name}
-                className="rounded-full border border-border/70 bg-card px-3 py-1.5 font-geist text-xs font-medium text-text-secondary"
+                className="border border-border/70 px-3 py-1.5 meta text-text-secondary"
               >
                 {name}
               </span>

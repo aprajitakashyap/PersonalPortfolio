@@ -43,10 +43,10 @@ export function MobileMenu({
       <Container className="flex min-h-full flex-col py-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xl font-bold italic text-text-primary">
+            <p className="text-sm font-semibold tracking-[-0.02em] text-text-primary">
               {personalInfo.name}
             </p>
-            <p className="mt-1 font-geist text-[0.58rem] font-medium uppercase tracking-[0.22em] text-text-muted">
+            <p className="mt-1 meta text-text-muted">
               Navigation
             </p>
           </div>
@@ -55,7 +55,7 @@ export function MobileMenu({
             type="button"
             variant="ghost"
             size="icon"
-            className="h-10 w-10 rounded-full text-text-primary"
+            className="h-10 w-10 rounded-sm text-text-primary"
             onClick={onClose}
             aria-label="Close navigation menu"
           >
@@ -65,7 +65,7 @@ export function MobileMenu({
 
         <nav aria-label="Mobile primary navigation" className="mt-10 flex-1">
           <ul className="border-t border-border/60">
-            {navItems.map((item, index) => {
+            {navItems.map((item) => {
               const isActive = activeSection === item.href;
 
               return (
@@ -83,10 +83,7 @@ export function MobileMenu({
                     }}
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-geist text-[0.58rem] font-medium tracking-[0.18em] text-accent-primary/70">
-                        0{index + 1}
-                      </span>
-                      <span className="font-[family-name:var(--font-display)] text-3xl font-bold italic leading-none">
+                      <span className="text-3xl font-semibold tracking-[-0.03em] leading-none">
                         {item.label}
                       </span>
                     </span>
@@ -118,7 +115,7 @@ export function MobileMenu({
             linkClassName="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-text-muted hover:text-accent-primary"
           />
 
-          <Button asChild className="mt-2 h-11 w-full rounded-full font-geist text-sm font-medium">
+          <Button asChild className="mt-2 h-11 w-full rounded-sm font-geist text-sm font-medium">
             <Link href={resumeUrl}>{resumeLabel}</Link>
           </Button>
         </div>

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
   label?: string;
+  index?: string;
   title: string;
   description?: string;
   titleAs?: "h1" | "h2" | "h3" | "p";
@@ -14,6 +15,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   label,
+  index,
   title,
   description,
   titleAs: TitleTag = "h2",
@@ -24,35 +26,42 @@ export function SectionHeading({
   ...props
 }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-3xl space-y-4", className)} {...props}>
-      {label ? (
-        <p
-          className={cn(
-            "font-geist text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-accent-primary sm:text-xs",
-            labelClassName
-          )}
-        >
-          {label}
-        </p>
-      ) : null}
-      <TitleTag
+    <div
+      className={cn(
+        "grid gap-6 border-t border-border/70 pt-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10",
+        className
+      )}
+      {...props}
+    >
+      <p
         className={cn(
-          "text-balance font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.05] tracking-[-0.02em] text-text-primary sm:text-5xl",
-          titleClassName
+          "meta flex items-baseline gap-2 text-text-muted",
+          labelClassName
         )}
       >
-        {title}
-      </TitleTag>
-      {description ? (
-        <p
+        {index ? <span className="text-accent-primary">{index}</span> : null}
+        {label ? <span>{label}</span> : null}
+      </p>
+      <div>
+        <TitleTag
           className={cn(
-            "max-w-2xl text-base leading-7 text-text-secondary sm:text-lg",
-            descriptionClassName
+            "display-tight text-balance text-4xl font-semibold text-text-primary sm:text-5xl lg:text-[3.4rem]",
+            titleClassName
           )}
         >
-          {description}
-        </p>
-      ) : null}
+          {title}
+        </TitleTag>
+        {description ? (
+          <p
+            className={cn(
+              "mt-5 max-w-2xl text-[15px] leading-7 text-text-secondary",
+              descriptionClassName
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

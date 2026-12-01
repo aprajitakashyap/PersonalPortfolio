@@ -117,7 +117,7 @@ export function Navbar() {
       return;
     }
 
-    const headerOffset = 128;
+    const headerOffset = 88;
     const targetTop =
       target.getBoundingClientRect().top + window.scrollY - headerOffset;
     const prefersReducedMotion = window.matchMedia(
@@ -137,56 +137,36 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40">
-        {/* Utility rail */}
-        <div className="hidden border-b border-border/60 bg-background/85 backdrop-blur md:block">
-          <Container>
-            <div className="flex h-8 items-center justify-between font-geist text-[0.58rem] uppercase tracking-[0.24em] text-text-muted">
-              <span>Portfolio — 2026</span>
-              <span className="hidden lg:inline">
-                Software Engineer · Full-Stack Developer
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-accent-primary"
-                  aria-hidden="true"
-                />
-                {personalInfo.availability ?? personalInfo.location}
-              </span>
-            </div>
-          </Container>
-        </div>
-
         {/* Masthead */}
         <div className="border-b border-border/70 bg-background/90 backdrop-blur-xl">
           <Container>
             <div
               className={cn(
                 "relative flex items-center justify-between transition-[height] duration-300 ease-out",
-                hasScrolled ? "h-16" : "h-20"
+                hasScrolled ? "h-14" : "h-16"
               )}
             >
               <Link
                 href="#home"
-                className="group flex items-baseline gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group flex items-baseline gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToSection("#home");
                 }}
               >
-                <span className="font-[family-name:var(--font-display)] text-xl font-bold italic tracking-[-0.01em] text-text-primary transition-colors duration-200 group-hover:text-accent-primary sm:text-2xl">
+                <span className="font-display text-sm font-semibold tracking-[-0.02em] text-text-primary transition-colors duration-200 group-hover:text-accent-primary">
                   {siteConfig.author}
                 </span>
-                <span
-                  className="mb-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-primary"
-                  aria-hidden="true"
-                />
+                <span className="meta hidden text-text-muted sm:inline">
+                  Software Engineer
+                </span>
               </Link>
 
               <nav
                 aria-label="Primary navigation"
-                className="hidden items-center gap-5 lg:flex xl:gap-7"
+                className="hidden items-center gap-6 lg:flex xl:gap-8"
               >
-                {navItems.map((item, index) => {
+                {navItems.map((item) => {
                   const isActive = activeSection === item.href;
 
                   return (
@@ -194,7 +174,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "group relative flex items-baseline gap-1.5 py-2 font-geist text-[0.8rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        "group relative flex items-baseline gap-1.5 py-2 meta transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                         isActive
                           ? "text-text-primary"
                           : "text-text-secondary hover:text-text-primary"
@@ -205,9 +185,6 @@ export function Navbar() {
                         navigateToSection(item.href);
                       }}
                     >
-                      <span className="font-geist text-[0.55rem] tracking-[0.18em] text-accent-primary/70">
-                        0{index + 1}
-                      </span>
                       <span>{item.label}</span>
                       <span
                         className={cn(
@@ -223,8 +200,8 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="flex items-center gap-2">
-                <span className="hidden items-center gap-2 rounded-full border border-accent-primary/25 px-3 py-1.5 font-geist text-[0.58rem] font-medium uppercase tracking-[0.18em] text-text-secondary xl:inline-flex">
+              <div className="flex items-center gap-3">
+                <span className="meta hidden items-center gap-2 text-text-secondary xl:inline-flex">
                   <span
                     className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-primary"
                     aria-hidden="true"
@@ -235,7 +212,7 @@ export function Navbar() {
                 <Button
                   asChild
                   size="sm"
-                  className="group hidden h-9 rounded-full px-4 font-geist text-xs font-medium sm:inline-flex"
+                  className="group hidden h-9 rounded-sm px-4 font-geist text-xs font-medium sm:inline-flex"
                 >
                   <Link href="#contact">
                     Let&apos;s talk
@@ -250,7 +227,7 @@ export function Navbar() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="h-10 w-10 rounded-full text-text-primary lg:hidden"
+                  className="h-10 w-10 rounded-sm text-text-primary lg:hidden"
                   aria-expanded={isMobileMenuOpen}
                   aria-controls="mobile-menu"
                   aria-label={

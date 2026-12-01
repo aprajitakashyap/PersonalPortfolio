@@ -5,12 +5,11 @@ import { Check, Copy, MapPin } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
 import { SocialLinks } from "@/components/common/SocialLinks";
-import { BotanicalSprig, Waveform } from "@/components/common/Motifs";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
 
 const fieldClass =
-  "w-full rounded-lg border border-border/70 bg-background/60 px-4 py-3 text-sm font-medium text-text-primary placeholder:text-text-muted transition-colors focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary";
+  "w-full border-0 border-b border-[#395246] bg-transparent px-0 py-3 text-sm font-medium text-[#E6EAE3] placeholder:text-[#8FA197] transition-colors focus:border-[#F07A45] focus:outline-none focus:ring-0";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -54,43 +53,32 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      className="relative overflow-hidden border-t border-[var(--card-border)] bg-[var(--tint-periwinkle)] text-text-primary"
+      className="relative overflow-hidden border-b border-[#395246] bg-[#1C332A] text-[#E6EAE3]"
     >
-      <div
-        className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[var(--tint-mint)] blur-[120px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[var(--tint-butter)] blur-[100px]"
-        aria-hidden="true"
-      />
-
-      <BotanicalSprig className="pointer-events-none absolute -left-8 bottom-0 hidden h-64 w-auto -rotate-12 text-accent-secondary/30 lg:block" />
-
       <Container>
-        <div className="relative grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+        <div className="grid gap-6 border-t border-[#395246] pt-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+          <p className="meta flex items-baseline gap-2 text-[#F07A45]">
+            <span>06</span>
+            <span className="text-[#A9B8AE]">Contact</span>
+          </p>
           <div>
-            <div className="flex items-center gap-3 font-geist text-[0.62rem] font-medium uppercase tracking-[0.24em] text-text-primary">
-              <span className="h-px w-10 bg-accent-primary/50" aria-hidden="true" />
-              <span>06</span>
-              <span>Contact</span>
-            </div>
-
-            <h2 className="mt-6 font-[family-name:var(--font-display)] text-5xl font-bold italic leading-[0.96] tracking-[-0.02em] text-text-primary sm:text-6xl lg:text-7xl">
-              Let&apos;s build
-              <span className="block text-accent-primary">something worth using.</span>
+            <h2 className="display-tight text-4xl font-semibold text-[#E6EAE3] sm:text-5xl lg:text-[3.4rem]">
+              Send the brief.
             </h2>
-
-            <p className="mt-6 max-w-lg text-base leading-7 text-text-primary">
-              Whether it&apos;s a scalable product, a tricky API, or simply a
-              good conversation about engineering — I&apos;d love to hear from
-              you.
+            <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#A9B8AE]">
+              A product, an API, or a role — the form opens your email app with
+              the details already filled in.
             </p>
+          </div>
+        </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-12 grid gap-12 pb-4 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div>
+            <p className="meta text-[#8FA197]">Direct</p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="border-b border-accent-primary/40 pb-0.5 font-[family-name:var(--font-display)] text-2xl font-semibold italic text-text-primary transition-colors hover:border-accent-primary"
+                className="border-b border-[#F07A45]/50 pb-1 text-lg font-semibold tracking-[-0.02em] text-[#E6EAE3] transition-colors hover:border-[#F07A45] sm:text-2xl"
               >
                 {personalInfo.email}
               </a>
@@ -98,7 +86,7 @@ export function Contact() {
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? "Email copied" : "Copy email address"}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-accent-primary/40 text-text-primary transition-colors hover:bg-accent-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                className="flex h-8 w-8 items-center justify-center border border-[#395246] text-[#E6EAE3] transition-colors hover:border-[#F07A45] hover:text-[#F07A45] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F07A45]"
               >
                 {copied ? (
                   <Check className="h-4 w-4" aria-hidden="true" />
@@ -111,7 +99,7 @@ export function Contact() {
               </span>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-geist text-xs uppercase tracking-[0.16em] text-text-primary">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 meta text-[#A9B8AE]">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 {personalInfo.location}
@@ -119,7 +107,7 @@ export function Contact() {
               {personalInfo.availability ? (
                 <span className="inline-flex items-center gap-2">
                   <span
-                    className="h-1.5 w-1.5 rounded-full bg-accent-primary"
+                    className="h-1.5 w-1.5 rounded-full bg-[#F07A45]"
                     aria-hidden="true"
                   />
                   {personalInfo.availability}
@@ -127,31 +115,28 @@ export function Contact() {
               ) : null}
             </div>
 
-            <div className="mt-8 border-t border-accent-primary/25 pt-5">
-              <SocialLinks linkClassName="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-text-primary hover:text-accent-primary" />
+            <div className="mt-8 border-t border-[#395246] pt-5">
+              <SocialLinks linkClassName="meta text-[#A9B8AE] hover:text-[#F07A45]" />
             </div>
 
-            <div className="mt-5 flex items-center gap-3 text-text-primary/80">
-              <Waveform className="h-4 w-8 text-accent-secondary/70" />
-              <span className="font-[family-name:var(--font-hand)] text-lg">
-                with a soundtrack
-              </span>
-            </div>
+            <p className="mt-10 max-w-sm text-sm leading-6 text-[#8FA197]">
+              If the form does not open, write to the address above.
+            </p>
           </div>
 
-          <div className="rounded-2xl bg-[var(--background-card)] p-6 text-text-primary shadow-[0_24px_70px_rgba(93,90,156,0.18)] sm:p-8">
-            <h3 className="font-geist text-lg font-semibold text-text-primary">
-              Send a message
-            </h3>
-            <p className="mt-1 text-sm leading-6 text-text-muted">
-              This opens your email app with the details pre-filled.
-            </p>
+          <div className="border-t border-[#395246] pt-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="text-lg font-semibold text-[#E6EAE3]">
+                Send a message
+              </h3>
+              <span className="meta text-[#8FA197]">03 fields</span>
+            </div>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-6">
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-1.5 block font-geist text-[0.66rem] font-medium uppercase tracking-[0.16em] text-text-muted"
+                  className="mb-1.5 block meta text-[#8FA197]"
                 >
                   Name
                 </label>
@@ -170,7 +155,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block font-geist text-[0.66rem] font-medium uppercase tracking-[0.16em] text-text-muted"
+                  className="mb-1.5 block meta text-[#8FA197]"
                 >
                   Email
                 </label>
@@ -189,7 +174,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="mb-1.5 block font-geist text-[0.66rem] font-medium uppercase tracking-[0.16em] text-text-muted"
+                  className="mb-1.5 block meta text-[#8FA197]"
                 >
                   Message
                 </label>
@@ -198,7 +183,7 @@ export function Contact() {
                   name="message"
                   rows={4}
                   maxLength={5000}
-                  placeholder="I'd love to hear about your project or how we can collaborate..."
+                  placeholder="What are you building?"
                   className={`${fieldClass} resize-none`}
                   required
                 />
@@ -207,7 +192,7 @@ export function Contact() {
               <Button
                 type="submit"
                 size="lg"
-                className="group h-11 w-full rounded-full px-8 font-geist text-sm font-medium"
+                className="group h-11 w-full rounded-sm bg-[#E3642A] px-8 font-geist text-sm font-semibold text-[#101815] hover:bg-[#F07A45]"
               >
                 <span>Send message</span>
                 <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">

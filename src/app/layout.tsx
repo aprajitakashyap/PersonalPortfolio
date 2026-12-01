@@ -15,31 +15,6 @@ const inter = localFont({
   display: "swap",
 });
 
-const fraunces = localFont({
-  src: [
-    {
-      path: "../fonts/fraunces-100-900-normal.woff2",
-      weight: "100 900",
-      style: "normal",
-    },
-    {
-      path: "../fonts/fraunces-100-900-italic.woff2",
-      weight: "100 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const caveat = localFont({
-  src: "../fonts/caveat-400-700-normal.woff2",
-  weight: "400 700",
-  variable: "--font-hand",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = {
   title: {
     default: seoConfig.title.default,
@@ -47,6 +22,10 @@ export const metadata: Metadata = {
   },
   description: seoConfig.description,
   keywords: [...seoConfig.keywords],
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
   alternates: seoConfig.alternates,
   openGraph: seoConfig.openGraph,
   twitter: seoConfig.twitter,
@@ -72,7 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FBF3E6",
+  themeColor: "#E6EAE3",
   colorScheme: "light",
 };
 
@@ -97,7 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fraunces.variable} ${inter.variable} ${caveat.variable} font-inter antialiased`}
+        className={`${inter.variable} font-inter antialiased`}
       >
         <script
           type="application/ld+json"

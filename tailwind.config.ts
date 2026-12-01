@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Our existing design system colors
+        // Design tokens
         "bg-primary": "var(--background-primary)",
         "bg-secondary": "var(--background-secondary)",
         "bg-card": "var(--background-card)",
@@ -19,7 +19,11 @@ const config: Config = {
         "text-secondary": "var(--text-secondary)",
         "text-muted": "var(--text-muted)",
         "border-light": "var(--border-light)",
-        // shadcn/ui CSS variables (using our design tokens)
+        ink: "var(--text-primary)",
+        ground: "var(--background-primary)",
+        signal: "var(--accent-primary)",
+        pine: "var(--accent-secondary)",
+        // shadcn/ui CSS variables
         background: "var(--background-primary)",
         foreground: "var(--text-primary)",
         card: {
@@ -54,15 +58,23 @@ const config: Config = {
         geist: ["var(--font-inter)", "system-ui", "sans-serif"],
         inter: ["var(--font-inter)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
-        hand: ["var(--font-hand)", "cursive"],
+        display: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "SF Mono",
+          "Menlo",
+          "Consolas",
+          "Liberation Mono",
+          "monospace",
+        ],
       },
       spacing: {
-        "section": "120px",
-        "subsection": "64px",
+        section: "112px",
+        subsection: "64px",
       },
       maxWidth: {
-        "container": "1280px",
+        container: "1280px",
       },
       borderRadius: {
         lg: "var(--radius)",

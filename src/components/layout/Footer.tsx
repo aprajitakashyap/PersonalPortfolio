@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { SocialLinks } from "@/components/common/SocialLinks";
-import { CatDoodle, FlowerMark, Waveform } from "@/components/common/Motifs";
 import { Container } from "@/components/common/Container";
 import { navigationConfig, siteConfig } from "@/config";
 import { personalInfo } from "@/data/personal";
@@ -10,49 +9,45 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border/60 bg-secondary/25">
+    <footer className="border-t border-[#2A3B33] bg-[#101815] text-[#E6EAE3]">
       <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-[1.4fr_0.8fr_1fr] md:gap-12">
-          {/* Brand */}
+        <div className="grid gap-10 py-12 md:grid-cols-[1.4fr_0.8fr_1fr] md:gap-12">
           <div>
             <Link
               href="#home"
-              className="group inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F07A45]"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-card/80 text-accent-primary shadow-sm transition-colors duration-200 ease-out group-hover:border-accent-primary/40">
-                <FlowerMark className="h-5 w-5" />
+              <span className="inline-flex h-9 w-9 items-center justify-center border border-[#395246] text-[0.7rem] font-semibold tracking-[0.08em] text-[#F07A45] transition-colors group-hover:border-[#F07A45]">
+                AK
               </span>
               <span className="text-left">
-                <span className="block font-geist text-sm font-semibold text-text-primary">
+                <span className="block text-sm font-semibold text-[#E6EAE3]">
                   {siteConfig.author}
                 </span>
-                <span className="block font-geist text-xs text-text-muted">
-                  Software Engineer &amp; Full-Stack Developer
+                <span className="block meta text-[#8FA197]">
+                  Software Engineer
                 </span>
               </span>
             </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-6 text-text-secondary">
+            <p className="mt-5 max-w-sm text-sm leading-6 text-[#A9B8AE]">
               {siteConfig.description}.
             </p>
 
             <SocialLinks
               className="mt-6"
-              linkClassName="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-text-muted hover:text-accent-primary"
+              linkClassName="meta text-[#8FA197] hover:text-[#F07A45]"
             />
           </div>
 
-          {/* Explore */}
           <nav aria-label="Footer navigation">
-            <h2 className="font-geist text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">
-              Explore
-            </h2>
+            <h2 className="meta text-[#8FA197]">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {navigationConfig.mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="font-geist text-sm text-text-secondary transition-colors hover:text-accent-primary"
+                    className="text-sm text-[#A9B8AE] transition-colors hover:text-[#F07A45]"
                   >
                     {item.label}
                   </Link>
@@ -61,26 +56,23 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Get in touch */}
           <div>
-            <h2 className="font-geist text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">
-              Get in touch
-            </h2>
+            <h2 className="meta text-[#8FA197]">Get in touch</h2>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="mt-4 flex items-center gap-2 font-geist text-sm text-text-secondary transition-colors hover:text-accent-primary"
+              className="mt-4 flex items-center gap-2 text-sm text-[#A9B8AE] transition-colors hover:text-[#F07A45]"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
               {personalInfo.email}
             </a>
-            <p className="mt-3 flex items-center gap-2 font-geist text-sm text-text-secondary">
+            <p className="mt-3 flex items-center gap-2 text-sm text-[#A9B8AE]">
               <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
               {personalInfo.location}
             </p>
             {personalInfo.availability ? (
-              <p className="mt-3 flex items-center gap-2 font-geist text-sm text-text-secondary">
+              <p className="mt-3 flex items-center gap-2 meta text-[#A9B8AE]">
                 <span
-                  className="h-2 w-2 shrink-0 rounded-full bg-accent-primary"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F07A45]"
                   aria-hidden="true"
                 />
                 {personalInfo.availability}
@@ -89,7 +81,7 @@ export function Footer() {
 
             <a
               href="#home"
-              className="group mt-6 flex w-fit items-center gap-2 font-geist text-sm font-medium text-text-primary transition-colors hover:text-accent-primary"
+              className="group mt-6 flex w-fit items-center gap-2 meta text-[#E6EAE3] transition-colors hover:text-[#F07A45]"
             >
               Back to top
               <ArrowUp
@@ -100,15 +92,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-border/60 py-6 font-geist text-xs text-text-muted sm:flex-row">
-          <p className="inline-flex items-center gap-2">
-            <CatDoodle className="h-4 w-4 text-accent-primary/60" />
-            &copy; {currentYear} {siteConfig.author}. All rights reserved.
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-[#2A3B33] py-5 meta text-[#8FA197] sm:flex-row sm:items-center">
+          <p>
+            &copy; {currentYear} {siteConfig.author}
           </p>
-          <p className="inline-flex items-center gap-2">
-            <Waveform className="h-3.5 w-6 text-accent-secondary/60" />
-            Built with Next.js · Deployed on Cloudflare
-          </p>
+          <p>Next.js · Cloudflare</p>
         </div>
       </Container>
     </footer>

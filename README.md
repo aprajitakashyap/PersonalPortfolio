@@ -4,24 +4,23 @@ A modern, high-performance, and visually engaging personal portfolio website bui
 
 🔗 **Live Demo**: [https://personalportfolio.aprajitaworks.workers.dev](https://personalportfolio.aprajitaworks.workers.dev)
 
-Designed with a warm earthy aesthetic (minimalist meets maximalist elegance), custom typography (Outfit, Inter, and Cormorant Garamond), smooth micro-interactions, and responsive components.
+Designed as a measured response sheet: a mineral ground, pine and oxide signal, mono timestamps, strict rules, and a real 2023–2026 chronology. No decorative pastiche.
 
 ---
 
 ## ✨ Features
 
 - **⚡ Modern Tech Stack**: Powered by Next.js 15 App Router and React 19 for speed and performance.
-- **🎨 Terracotta Studio Design System**: Warm sand and cream surfaces, burnt-terracotta accents, subtle paper grain, and editorial Cormorant serif headings.
-- **👑 Editorial Masthead**: Two-tier sticky header with a utility rail, numbered navigation, availability status, and a scroll progress line.
-- **🧭 Full-Screen Mobile Menu**: Numbered serif index, direct email/location, social links, and resume request.
-- **📐 Structured Homepage**: Overture hero with stats, About/toolkit bento, alternating project spreads, experience ledger, and a full-bleed terracotta contact block.
-- **🚀 Full-Viewport Hero Section**: Highlighting engineering profile, availability status badge, sketch portrait, and quick CTA actions.
+- **🎨 Response Sheet Design System**: Cool concrete and pine surfaces, an oxide signal reserved for live facts, hairline rules, and mono metadata instead of pastel cards and serif italics.
+- **👑 Single-Tier Masthead**: One sticky bar with a compact wordmark, section links, availability status, and a scroll progress line.
+- **🧭 Full-Screen Mobile Menu**: Direct email/location, social links, and resume request.
+- **📐 Structured Homepage**: Hero statement with byline, record plate portrait, readout stats and a real milestone strip; ruled About/toolkit; project records; experience ledger; citation-style recognition; full-bleed pine contact block.
+- **🚀 Full-Viewport Hero Section**: Highlighting the engineering profile, availability status, a measured portrait plate, and quick CTA actions.
 - **🔄 Infinite Tech Stack Marquee**: Continuous smooth scrolling marquee showcasing technical capabilities.
-- **⭐ Featured Flagship Showcase & Gallery**: Browser-framed flagship preview, interactive cards with hover affordances, tech tags, and repository links.
+- **⭐ Project Records**: Indexed rows with real dates, stack counts, performance notes, image plates, and repository links.
 - **💼 Interactive Career Timeline**: Experience section detailing engineering roles, skills, and contributions.
-- **🎓 Recognition & Education**: Published research and degree milestones presented as editorial cards.
-- **📬 Conversion-Focused Contact**: Two-column layout with copy-email, visible form labels, and clear expectations.
-- **📬 Contact & Collaboration Section**: Form for messages, status indication, and direct email connection.
+- **🎓 Recognition & Education**: Published research and degree milestones presented as a citation and a record.
+- **📬 Conversion-Focused Contact**: Two-column pine layout with copy-email, ruled form fields, and clear expectations.
 - **📱 Fully Responsive & Accessible**: Optimized for mobile, tablet, and desktop viewports with reduced-motion support.
 - **🔒 Hardened by Default**: Strict security headers (CSP, HSTS, frame denial, permissions policy) on both worker responses and static assets.
 - **⚡ Optimised Delivery**: Pre-generated responsive AVIF/WebP hero portrait (no runtime transform on the LCP path), Cloudflare image optimisation for project covers, a trimmed Framer Motion runtime, and edge-cached static assets.
@@ -37,7 +36,7 @@ Designed with a warm earthy aesthetic (minimalist meets maximalist elegance), cu
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) |
 | **Styling** | [Tailwind CSS 3](https://tailwindcss.com/) + Custom CSS Variables |
 | **Animations** | [Framer Motion](https://www.framer.com/motion/) |
-| **Fonts** | Google Fonts (`Outfit`, `Inter`, `Cormorant Garamond`) |
+| **Fonts** | Self-hosted Inter (variable) + system monospace |
 | **Icons** | [Lucide React](https://lucide.dev/) |
 | **UI Components** | Radix UI Slot, Class Variance Authority (`cva`), `clsx`, `tailwind-merge` |
 
