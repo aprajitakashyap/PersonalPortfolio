@@ -19,7 +19,7 @@ export function ExperienceSection() {
               <span className="text-accent-primary">04</span>
               <span>Experience</span>
             </div>
-            <h2 className="mt-5 font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
+            <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
               Where I&apos;ve worked.
             </h2>
           </div>
@@ -64,7 +64,7 @@ export function ExperienceSection() {
 
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold italic leading-tight text-text-primary sm:text-3xl">
+                    <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold italic leading-tight text-text-primary sm:text-3xl">
                       {experience.role}
                     </h3>
                     <span className="font-geist text-sm font-semibold text-accent-primary">

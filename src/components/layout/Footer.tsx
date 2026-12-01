@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { SocialLinks } from "@/components/common/SocialLinks";
+import { CatDoodle, FlowerMark, Waveform } from "@/components/common/Motifs";
 import { Container } from "@/components/common/Container";
 import { navigationConfig, siteConfig } from "@/config";
 import { personalInfo } from "@/data/personal";
@@ -18,8 +19,8 @@ export function Footer() {
               href="#home"
               className="group inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-card/80 font-[family-name:var(--font-outfit)] text-base font-semibold tracking-[0.15em] text-text-primary shadow-sm transition-colors duration-200 ease-out group-hover:border-accent-primary/40 group-hover:text-accent-primary">
-                AK
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-card/80 text-accent-primary shadow-sm transition-colors duration-200 ease-out group-hover:border-accent-primary/40">
+                <FlowerMark className="h-5 w-5" />
               </span>
               <span className="text-left">
                 <span className="block font-geist text-sm font-semibold text-text-primary">
@@ -100,10 +101,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border/60 py-6 font-geist text-xs text-text-muted sm:flex-row">
-          <p>
+          <p className="inline-flex items-center gap-2">
+            <CatDoodle className="h-4 w-4 text-accent-primary/60" />
             &copy; {currentYear} {siteConfig.author}. All rights reserved.
           </p>
-          <p>Built with Next.js · Deployed on Cloudflare</p>
+          <p className="inline-flex items-center gap-2">
+            <Waveform className="h-3.5 w-6 text-accent-secondary/60" />
+            Built with Next.js · Deployed on Cloudflare
+          </p>
         </div>
       </Container>
     </footer>

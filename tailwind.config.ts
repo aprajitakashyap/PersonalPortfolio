@@ -51,9 +51,11 @@ const config: Config = {
         ring: "var(--accent-primary)",
       },
       fontFamily: {
-        geist: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        geist: ["var(--font-inter)", "system-ui", "sans-serif"],
         inter: ["var(--font-inter)", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       spacing: {
         "section": "120px",

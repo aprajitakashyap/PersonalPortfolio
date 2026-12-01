@@ -167,25 +167,19 @@ export function Navbar() {
             >
               <Link
                 href="#home"
-                className="group flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group flex items-baseline gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToSection("#home");
                 }}
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--card-border)] bg-gradient-to-br from-[#FFF9F0] via-[#F7EADB] to-[#EADCC9] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_2px_8px_rgba(168,71,39,0.2)] transition-all duration-200 ease-out group-hover:shadow-[0_4px_16px_rgba(168,71,39,0.3)] md:h-11 md:w-11">
-                  <span className="bg-gradient-to-br from-[#A84727] via-[#C25A35] to-[#8C4426] bg-clip-text font-[family-name:var(--font-cormorant)] text-xl font-bold italic leading-none tracking-tight text-transparent md:text-2xl">
-                    AK
-                  </span>
+                <span className="font-[family-name:var(--font-display)] text-xl font-bold italic tracking-[-0.01em] text-text-primary transition-colors duration-200 group-hover:text-accent-primary sm:text-2xl">
+                  {siteConfig.author}
                 </span>
-                <span className="hidden text-left leading-none sm:block">
-                  <span className="block font-[family-name:var(--font-cormorant)] text-lg font-bold italic text-text-primary">
-                    {siteConfig.author}
-                  </span>
-                  <span className="mt-1 block font-geist text-[0.55rem] font-medium uppercase tracking-[0.22em] text-text-muted">
-                    Software Engineer
-                  </span>
-                </span>
+                <span
+                  className="mb-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-primary"
+                  aria-hidden="true"
+                />
               </Link>
 
               <nav

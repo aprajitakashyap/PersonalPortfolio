@@ -21,7 +21,7 @@ export default function NotFound() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="font-[family-name:var(--font-cormorant)] text-[8rem] font-bold italic leading-none text-accent-primary/80 md:text-[10rem]">
+          <span className="font-[family-name:var(--font-display)] text-[8rem] font-bold italic leading-none text-accent-primary/80 md:text-[10rem]">
             404
           </span>
         </motion.div>

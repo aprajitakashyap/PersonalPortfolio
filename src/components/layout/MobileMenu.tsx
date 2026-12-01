@@ -43,7 +43,7 @@ export function MobileMenu({
       <Container className="flex min-h-full flex-col py-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-[family-name:var(--font-cormorant)] text-xl font-bold italic text-text-primary">
+            <p className="font-[family-name:var(--font-display)] text-xl font-bold italic text-text-primary">
               {personalInfo.name}
             </p>
             <p className="mt-1 font-geist text-[0.58rem] font-medium uppercase tracking-[0.22em] text-text-muted">
@@ -86,7 +86,7 @@ export function MobileMenu({
                       <span className="font-geist text-[0.58rem] font-medium tracking-[0.18em] text-accent-primary/70">
                         0{index + 1}
                       </span>
-                      <span className="font-[family-name:var(--font-cormorant)] text-3xl font-bold italic leading-none">
+                      <span className="font-[family-name:var(--font-display)] text-3xl font-bold italic leading-none">
                         {item.label}
                       </span>
                     </span>

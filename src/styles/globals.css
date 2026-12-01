@@ -4,18 +4,24 @@
 
 @layer base {
   :root {
-    /* ==== TERRACOTTA STUDIO TOKENS ==== */
-    --background-primary: #F3E7D8;
-    --background-secondary: #EADCC9;
-    --background-card: #FFF9F0;
-    --accent-primary: #A84727;
-    --accent-secondary: #8F5136;
-    --accent-warm: #D98E5F;
-    --text-primary: #2B1D14;
-    --text-secondary: #5C4434;
-    --text-muted: #6F5A49;
-    --border-light: #E0CDB8;
-    --card-border: #E6D6C3;
+    /* ==== SOFT SYSTEMS PASTEL TOKENS ==== */
+    --background-primary: #EEF3F2;
+    --background-secondary: #E3EAE8;
+    --background-card: #FBFFFD;
+    --accent-primary: #5D5A9C;
+    --accent-secondary: #356E5F;
+    --accent-warm: #E7A77C;
+    --text-primary: #23303A;
+    --text-secondary: #53616B;
+    --text-muted: #5F6D76;
+    --border-light: #D5E0DC;
+    --card-border: #D8E2DE;
+    --tint-mint: #DDF0E6;
+    --tint-lilac: #E7E2F5;
+    --tint-peach: #FBE5D9;
+    --tint-butter: #F8EDC9;
+    --tint-periwinkle: #D9D6F0;
+    --tint-sky: #DCEAF4;
 
     /* ==== SPACING TOKENS ==== */
     --space-unit: 8px;
@@ -39,15 +45,15 @@
     --popover: var(--background-card);
     --popover-foreground: var(--text-primary);
     --primary: var(--accent-primary);
-    --primary-foreground: #FFF9F0;
+    --primary-foreground: #FBFFFD;
     --secondary: var(--background-secondary);
     --secondary-foreground: var(--text-primary);
     --muted: var(--background-secondary);
     --muted-foreground: var(--text-muted);
     --accent: var(--accent-primary);
-    --accent-foreground: #FFF9F0;
-    --destructive: #B3261E;
-    --destructive-foreground: #FFF9F0;
+    --accent-foreground: #FBFFFD;
+    --destructive: #A93F55;
+    --destructive-foreground: #FBFFFD;
     --border: var(--border-light);
     --input: var(--border-light);
     --ring: var(--accent-primary);
@@ -57,11 +63,14 @@
   body {
     background-color: var(--background-primary);
     background-image:
-      radial-gradient(circle at 12% 4%, rgba(194, 90, 53, 0.1), transparent 34%),
-      radial-gradient(circle at 88% 14%, rgba(217, 142, 95, 0.12), transparent 40%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: auto, auto, 160px 160px;
+      radial-gradient(circle at 8% 2%, rgba(221, 240, 230, 0.95), transparent 32%),
+      radial-gradient(circle at 92% 10%, rgba(231, 226, 245, 0.95), transparent 34%),
+      radial-gradient(circle at 45% 100%, rgba(251, 229, 217, 0.75), transparent 44%),
+      radial-gradient(circle at 70% 55%, rgba(248, 237, 201, 0.55), transparent 30%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, auto, 160px 160px;
+    background-attachment: fixed, fixed, fixed, fixed, scroll;
     color: var(--text-primary);
     font-family: var(--font-inter);
     line-height: 1.6;

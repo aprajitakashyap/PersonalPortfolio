@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Github, Lock } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
+import { BotanicalSprig } from "@/components/common/Motifs";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           ) : null}
         </div>
 
-        <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
+        <h3 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
           {project.title}
         </h3>
 
@@ -90,11 +91,11 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       </div>
 
       <div className={cn("relative", reversed && "lg:order-1")}>
-        <div className="relative overflow-hidden rounded-[1.5rem] border border-[var(--card-border)] bg-card shadow-[0_10px_40px_rgba(168,71,39,0.1)] transition-shadow duration-500 ease-out group-hover:shadow-[0_20px_60px_rgba(168,71,39,0.16)]">
+        <div className="relative overflow-hidden rounded-[1.5rem] border border-[var(--card-border)] bg-card shadow-[0_10px_40px_rgba(93,90,156,0.1)] transition-shadow duration-500 ease-out group-hover:shadow-[0_20px_60px_rgba(93,90,156,0.16)]">
           <div className="flex h-9 items-center gap-1.5 border-b border-border/60 bg-secondary/50 px-4">
-            <span className="h-2 w-2 rounded-full bg-[#C25A35]" aria-hidden="true" />
-            <span className="h-2 w-2 rounded-full bg-[#D9A05B]" aria-hidden="true" />
-            <span className="h-2 w-2 rounded-full bg-[#8F5136]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#5D5A9C]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#E7A77C]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#356E5F]" aria-hidden="true" />
             <span className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 px-3 py-0.5 font-geist text-[0.58rem] text-text-muted">
               <Lock className="h-2.5 w-2.5" aria-hidden="true" />
               {host}
@@ -102,7 +103,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             <span className="w-8" aria-hidden="true" />
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#FFF9F0] to-[#F5E6D4]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#FBFFFD] to-[var(--tint-peach)]">
             {project.coverImage ? (
               <Image
                 src={project.coverImage}
@@ -113,7 +114,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-background/60">
-                <span className="font-[family-name:var(--font-cormorant)] text-8xl font-bold italic text-accent-primary/25">
+                <span className="font-[family-name:var(--font-display)] text-8xl font-bold italic text-accent-primary/25">
                   {project.title.charAt(0)}
                 </span>
               </div>
@@ -141,7 +142,11 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
 export function SelectedWork() {
   return (
-    <Section id="projects">
+    <Section
+      id="projects"
+      className="relative overflow-hidden border-t border-border/70 bg-[var(--tint-peach)]"
+    >
+      <BotanicalSprig className="pointer-events-none absolute -left-8 bottom-10 hidden h-64 w-auto -rotate-12 text-accent-secondary/20 lg:block" />
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -150,7 +155,7 @@ export function SelectedWork() {
               <span className="text-accent-primary">03</span>
               <span>Selected work</span>
             </div>
-            <h2 className="mt-5 font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
+            <h2 className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
               Things I&apos;ve built.
             </h2>
           </div>

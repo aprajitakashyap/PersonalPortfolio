@@ -5,6 +5,7 @@ import { Check, Copy, MapPin } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
 import { SocialLinks } from "@/components/common/SocialLinks";
+import { BotanicalSprig, Waveform } from "@/components/common/Motifs";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
 
@@ -53,32 +54,34 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      className="relative overflow-hidden border-t border-[#8C4426] bg-[var(--accent-primary)] text-[#FFF9F0]"
+      className="relative overflow-hidden border-t border-[var(--card-border)] bg-[var(--tint-periwinkle)] text-text-primary"
     >
       <div
-        className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[#D98E5F]/25 blur-[120px]"
+        className="pointer-events-none absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[var(--tint-mint)] blur-[120px]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[#2B1D14]/20 blur-[100px]"
+        className="pointer-events-none absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[var(--tint-butter)] blur-[100px]"
         aria-hidden="true"
       />
+
+      <BotanicalSprig className="pointer-events-none absolute -left-8 bottom-0 hidden h-64 w-auto -rotate-12 text-accent-secondary/30 lg:block" />
 
       <Container>
         <div className="relative grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div>
-            <div className="flex items-center gap-3 font-geist text-[0.62rem] font-medium uppercase tracking-[0.24em] text-[#FFF9F0]">
-              <span className="h-px w-10 bg-[#FFD9C6]/50" aria-hidden="true" />
+            <div className="flex items-center gap-3 font-geist text-[0.62rem] font-medium uppercase tracking-[0.24em] text-text-primary">
+              <span className="h-px w-10 bg-accent-primary/50" aria-hidden="true" />
               <span>06</span>
               <span>Contact</span>
             </div>
 
-            <h2 className="mt-6 font-[family-name:var(--font-cormorant)] text-5xl font-bold italic leading-[0.96] tracking-[-0.02em] text-[#FFF9F0] sm:text-6xl lg:text-7xl">
+            <h2 className="mt-6 font-[family-name:var(--font-display)] text-5xl font-bold italic leading-[0.96] tracking-[-0.02em] text-text-primary sm:text-6xl lg:text-7xl">
               Let&apos;s build
-              <span className="block text-[#FFD9C6]">something worth using.</span>
+              <span className="block text-accent-primary">something worth using.</span>
             </h2>
 
-            <p className="mt-6 max-w-lg text-base leading-7 text-[#FBE7DC]">
+            <p className="mt-6 max-w-lg text-base leading-7 text-text-primary">
               Whether it&apos;s a scalable product, a tricky API, or simply a
               good conversation about engineering — I&apos;d love to hear from
               you.
@@ -87,7 +90,7 @@ export function Contact() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="border-b border-[#FFD9C6]/40 pb-0.5 font-[family-name:var(--font-cormorant)] text-2xl font-semibold italic text-[#FFF9F0] transition-colors hover:border-[#FFF9F0]"
+                className="border-b border-accent-primary/40 pb-0.5 font-[family-name:var(--font-display)] text-2xl font-semibold italic text-text-primary transition-colors hover:border-accent-primary"
               >
                 {personalInfo.email}
               </a>
@@ -95,7 +98,7 @@ export function Contact() {
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? "Email copied" : "Copy email address"}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#FFD9C6]/40 text-[#FFF9F0] transition-colors hover:bg-[#FFF9F0]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF9F0]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-accent-primary/40 text-text-primary transition-colors hover:bg-accent-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
               >
                 {copied ? (
                   <Check className="h-4 w-4" aria-hidden="true" />
@@ -108,7 +111,7 @@ export function Contact() {
               </span>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-geist text-xs uppercase tracking-[0.16em] text-[#FBE7DC]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-geist text-xs uppercase tracking-[0.16em] text-text-primary">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 {personalInfo.location}
@@ -116,7 +119,7 @@ export function Contact() {
               {personalInfo.availability ? (
                 <span className="inline-flex items-center gap-2">
                   <span
-                    className="h-1.5 w-1.5 rounded-full bg-[#FFD9C6]"
+                    className="h-1.5 w-1.5 rounded-full bg-accent-primary"
                     aria-hidden="true"
                   />
                   {personalInfo.availability}
@@ -124,12 +127,19 @@ export function Contact() {
               ) : null}
             </div>
 
-            <div className="mt-8 border-t border-[#FFD9C6]/25 pt-5">
-              <SocialLinks linkClassName="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-[#FBE7DC] hover:text-[#FFF9F0]" />
+            <div className="mt-8 border-t border-accent-primary/25 pt-5">
+              <SocialLinks linkClassName="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-text-primary hover:text-accent-primary" />
+            </div>
+
+            <div className="mt-5 flex items-center gap-3 text-text-primary/80">
+              <Waveform className="h-4 w-8 text-accent-secondary/70" />
+              <span className="font-[family-name:var(--font-hand)] text-lg">
+                with a soundtrack
+              </span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#FFF9F0] p-6 text-text-primary shadow-[0_24px_70px_rgba(43,29,20,0.3)] sm:p-8">
+          <div className="rounded-2xl bg-[var(--background-card)] p-6 text-text-primary shadow-[0_24px_70px_rgba(93,90,156,0.18)] sm:p-8">
             <h3 className="font-geist text-lg font-semibold text-text-primary">
               Send a message
             </h3>

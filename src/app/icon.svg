@@ -1,21 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A84727" />
-      <stop offset="0.5" stop-color="#C25A35" />
-      <stop offset="1" stop-color="#8C4426" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#FFF9F0" />
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#E6D6C3" stroke-width="2" />
-  <text
-    x="32"
-    y="43"
-    text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="30"
-    font-style="italic"
-    font-weight="700"
-    fill="url(#g)"
-  >AK</text>
+  <rect width="64" height="64" rx="16" fill="#FBF3E6" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#E6D6C7" stroke-width="2" />
+  <g transform="translate(12 12) scale(0.625)" fill="none" stroke="#5D5A9C" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M32 32C26 22 28 12 34 10C40 12 41 22 32 32Z" />
+    <path d="M32 32C42 27 51 30 52 37C50 44 41 45 32 32Z" />
+    <path d="M32 32C38 42 35 52 28 54C21 52 21 43 32 32Z" />
+    <path d="M32 32C22 36 13 33 12 26C14 19 23 19 32 32Z" />
+  </g>
+  <circle cx="32" cy="32" r="3.5" fill="#356E5F" />
 </svg>

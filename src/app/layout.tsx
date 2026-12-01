@@ -15,19 +15,29 @@ const inter = localFont({
   display: "swap",
 });
 
-const outfit = localFont({
-  src: "../fonts/outfit-100-900-normal.woff2",
-  weight: "100 900",
-  variable: "--font-outfit",
+const fraunces = localFont({
+  src: [
+    {
+      path: "../fonts/fraunces-100-900-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "../fonts/fraunces-100-900-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-display",
   display: "swap",
 });
 
-const cormorant = localFont({
-  src: "../fonts/cormorant-600-italic.woff2",
-  weight: "300 700",
-  style: "italic",
-  variable: "--font-cormorant",
+const caveat = localFont({
+  src: "../fonts/caveat-400-700-normal.woff2",
+  weight: "400 700",
+  variable: "--font-hand",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -62,7 +72,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F3E7D8",
+  themeColor: "#FBF3E6",
   colorScheme: "light",
 };
 
@@ -87,7 +97,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.variable} ${inter.variable} ${cormorant.variable} font-inter antialiased`}
+        className={`${fraunces.variable} ${inter.variable} ${caveat.variable} font-inter antialiased`}
       >
         <script
           type="application/ld+json"

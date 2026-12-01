@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/common/Container";
 import { Section } from "@/components/common/Section";
+import { BotanicalSprig, CoffeeRing } from "@/components/common/Motifs";
 import { personalInfo } from "@/data/personal";
 import { techStack } from "@/data/technologies";
 
@@ -38,7 +39,14 @@ export function About() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section id="about" className="border-t border-border/70">
+    <Section
+      id="about"
+      className="relative overflow-hidden border-t border-border/70 bg-[var(--tint-mint)]"
+    >
+      <BotanicalSprig
+        className="pointer-events-none absolute -bottom-10 right-4 hidden h-72 w-auto rotate-12 text-accent-secondary/20 lg:block"
+      />
+      <CoffeeRing className="pointer-events-none absolute -left-16 top-10 hidden h-48 w-48 text-accent-warm/20 lg:block" />
       <Container>
         <motion.div
           ref={ref}
@@ -54,7 +62,7 @@ export function About() {
               <span>About</span>
             </div>
 
-            <h2 className="mt-6 font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
+            <h2 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.02] tracking-[-0.02em] text-text-primary sm:text-5xl">
               Engineering with a product mindset.
             </h2>
 
@@ -77,11 +85,16 @@ export function About() {
             </a>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--card-border)] bg-card/80 p-6 shadow-[0_2px_14px_rgba(168,71,39,0.07)] sm:col-span-2">
-              <p className="font-geist text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent-primary">
-                Toolkit
-              </p>
+          <div className="relative grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-[var(--card-border)] bg-card/85 p-6 shadow-[0_2px_14px_rgba(93,90,156,0.08)] sm:col-span-2">
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-geist text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent-primary">
+                  Toolkit
+                </p>
+                <span className="font-[family-name:var(--font-hand)] text-lg text-accent-secondary/80">
+                  things I reach for
+                </span>
+              </div>
               <div className="mt-5 space-y-4">
                 {toolkit.map((group) => (
                   <div key={group.label} className="grid gap-2 sm:grid-cols-[90px_1fr]">
@@ -103,20 +116,20 @@ export function About() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--card-border)] bg-gradient-to-br from-[#FFF9F0] to-[#F5E6D4] p-6 shadow-[0_2px_14px_rgba(168,71,39,0.07)]">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--card-border)] bg-gradient-to-br from-[#FBFFFD] to-[var(--tint-peach)] p-6 shadow-[0_2px_14px_rgba(93,90,156,0.08)]">
               <p className="font-geist text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent-primary">
                 Focus
               </p>
-              <p className="mt-3 font-[family-name:var(--font-cormorant)] text-2xl font-semibold italic leading-tight text-text-primary">
+              <p className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold italic leading-tight text-text-primary">
                 Full-stack products, REST APIs & AI-assisted workflows.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--card-border)] bg-gradient-to-br from-[#FFF9F0] to-[#F5E6D4] p-6 shadow-[0_2px_14px_rgba(168,71,39,0.07)]">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--card-border)] bg-gradient-to-br from-[#FBFFFD] to-[var(--tint-butter)] p-6 shadow-[0_2px_14px_rgba(93,90,156,0.08)]">
               <p className="font-geist text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent-primary">
                 Currently
               </p>
-              <p className="mt-3 font-[family-name:var(--font-cormorant)] text-2xl font-semibold italic leading-tight text-text-primary">
+              <p className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold italic leading-tight text-text-primary">
                 B.Tech CSE at UPES Dehradun
               </p>
               <p className="mt-2 font-geist text-xs uppercase tracking-[0.16em] text-text-muted">

@@ -101,7 +101,7 @@ export function CustomCursor() {
           height: isHovering ? 40 : 26,
           opacity: isVisible ? 1 : 0,
           backgroundColor: isHovering
-            ? "rgba(168,71,39,0.06)"
+            ? "rgba(93,90,156,0.06)"
             : "transparent",
           transition:
             "width 0.22s ease, height 0.22s ease, background-color 0.2s ease, opacity 0.3s ease",

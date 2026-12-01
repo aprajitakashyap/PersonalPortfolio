@@ -37,7 +37,7 @@ export function SectionHeading({
       ) : null}
       <TitleTag
         className={cn(
-          "text-balance font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.05] tracking-[-0.02em] text-text-primary sm:text-5xl",
+          "text-balance font-[family-name:var(--font-display)] text-4xl font-bold italic leading-[1.05] tracking-[-0.02em] text-text-primary sm:text-5xl",
           titleClassName
         )}
       >
