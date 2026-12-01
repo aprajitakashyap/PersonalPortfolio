@@ -4,18 +4,18 @@
 
 @layer base {
   :root {
-    /* ==== OUR DESIGN TOKENS ==== */
-    --background-primary: #ebe8e0;
-    --background-secondary: #F2F0E8;
-    --background-card: #F7F5F0;
-    --accent-primary: #5C6B2E;
-    --accent-secondary: #7A8C44;
-    --accent-warm: #9C7B4A;
-    --text-primary: #1A1F0E;
-    --text-secondary: #4A5130;
-    --text-muted: #8A9568;
-    --border-light: #D8DFC8;
-    --card-border: #E2DDD4;
+    /* ==== TERRACOTTA STUDIO TOKENS ==== */
+    --background-primary: #F3E7D8;
+    --background-secondary: #EADCC9;
+    --background-card: #FFF9F0;
+    --accent-primary: #A84727;
+    --accent-secondary: #8F5136;
+    --accent-warm: #D98E5F;
+    --text-primary: #2B1D14;
+    --text-secondary: #5C4434;
+    --text-muted: #6F5A49;
+    --border-light: #E0CDB8;
+    --card-border: #E6D6C3;
 
     /* ==== SPACING TOKENS ==== */
     --space-unit: 8px;
@@ -39,15 +39,15 @@
     --popover: var(--background-card);
     --popover-foreground: var(--text-primary);
     --primary: var(--accent-primary);
-    --primary-foreground: #FFFFFF;
+    --primary-foreground: #FFF9F0;
     --secondary: var(--background-secondary);
     --secondary-foreground: var(--text-primary);
     --muted: var(--background-secondary);
     --muted-foreground: var(--text-muted);
     --accent: var(--accent-primary);
-    --accent-foreground: #FFFFFF;
-    --destructive: #ef4444;
-    --destructive-foreground: var(--text-primary);
+    --accent-foreground: #FFF9F0;
+    --destructive: #B3261E;
+    --destructive-foreground: #FFF9F0;
     --border: var(--border-light);
     --input: var(--border-light);
     --ring: var(--accent-primary);
@@ -56,14 +56,35 @@
 
   body {
     background-color: var(--background-primary);
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(194, 90, 53, 0.1), transparent 34%),
+      radial-gradient(circle at 88% 14%, rgba(217, 142, 95, 0.12), transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: auto, auto, 160px 160px;
     color: var(--text-primary);
     font-family: var(--font-inter);
     line-height: 1.6;
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  ::selection {
+    background: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     html {
-      cursor: none;
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Only hide the native cursor once the custom one has actually mounted.
+       This also kills the UA hand cursor on links/buttons that was appearing
+       alongside the custom dot. */
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
     }
   }
 }

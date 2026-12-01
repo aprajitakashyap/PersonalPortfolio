@@ -3,7 +3,7 @@ import type { PersonalInfo, SocialLink } from "@/types";
 export const personalInfo: PersonalInfo = {
   greeting: "Hello, I'm",
   name: "Aprajita Kashyap",
-  headline: "Software Engineer & Full-Stack Developer.",
+  headline: "Software Engineer & Full‑Stack Developer.",
   intro: [
     "Passionate about building scalable, user-centric applications and solving complex engineering challenges.",
     "Specialized in developing web applications, designing & integrating RESTful APIs, and leveraging AI-assisted development tools.",

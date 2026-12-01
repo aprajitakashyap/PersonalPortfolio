@@ -32,7 +32,7 @@ const config: Config = {
         },
         primary: {
           DEFAULT: "var(--accent-primary)",
-          foreground: "#FFFFFF",
+          foreground: "var(--primary-foreground)",
         },
         secondary: {
           DEFAULT: "var(--background-secondary)",
@@ -44,7 +44,7 @@ const config: Config = {
         },
         accent: {
           DEFAULT: "var(--accent-primary)",
-          foreground: "var(--text-primary)",
+          foreground: "var(--accent-foreground)",
         },
         border: "var(--border-light)",
         input: "var(--border-light)",

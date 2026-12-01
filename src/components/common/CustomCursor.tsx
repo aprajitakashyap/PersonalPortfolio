@@ -1,17 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useSpring } from "framer-motion";
+import { m as motion, useSpring } from "framer-motion";
 
 export function CustomCursor() {
   const [mounted, setMounted] = useState(false);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
+    // Only render the custom cursor for precise pointers. Touch devices and
+    // reduced-motion users keep the native cursor and skip the extra work.
+    const media = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    if (!media.matches) return;
+
     setMounted(true);
+    document.documentElement.classList.add("has-custom-cursor");
+
+    return () => {
+      document.documentElement.classList.remove("has-custom-cursor");
+    };
   }, []);
 
   const springConfig = { stiffness: 500, damping: 40, mass: 0.4 };
@@ -30,41 +41,48 @@ export function CustomCursor() {
       y.set(e.clientY);
       dotX.set(e.clientX);
       dotY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
-    };
-
-    const handleEnter = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.closest("a") ||
-        target.closest("button") ||
-        target.closest("[data-cursor-hover]")
-      ) {
-        setIsHovering(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
       }
     };
 
-    const handleLeave = (e: MouseEvent) => {
+    const handleOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (
-        target.closest("a") ||
-        target.closest("button") ||
-        target.closest("[data-cursor-hover]")
-      ) {
-        setIsHovering(false);
-      }
+      setIsHovering(
+        Boolean(
+          target.closest("a") ||
+            target.closest("button") ||
+            target.closest("[role='button']") ||
+            target.closest("input") ||
+            target.closest("textarea") ||
+            target.closest("select") ||
+            target.closest("[data-cursor-hover]")
+        )
+      );
     };
 
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", handleEnter);
-    window.addEventListener("mouseout", handleLeave);
+    const handleOut = () => {
+      setIsHovering(false);
+    };
+
+    const handleLeave = () => {
+      visibleRef.current = false;
+      setIsVisible(false);
+    };
+
+    window.addEventListener("mousemove", move, { passive: true });
+    window.addEventListener("mouseover", handleOver, { passive: true });
+    window.addEventListener("mouseout", handleOut, { passive: true });
+    document.addEventListener("mouseleave", handleLeave);
 
     return () => {
       window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", handleEnter);
-      window.removeEventListener("mouseout", handleLeave);
+      window.removeEventListener("mouseover", handleOver);
+      window.removeEventListener("mouseout", handleOut);
+      document.removeEventListener("mouseleave", handleLeave);
     };
-  }, [x, y, dotX, dotY, isVisible, mounted]);
+  }, [x, y, dotX, dotY, mounted]);
 
   if (!mounted) return null;
 
@@ -72,33 +90,37 @@ export function CustomCursor() {
     <>
       {/* Outer ring */}
       <motion.div
-        ref={cursorRef}
-        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full border border-accent-primary mix-blend-multiply"
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full border border-accent-primary/60"
         style={{
           x,
           y,
           translateX: "-50%",
           translateY: "-50%",
-          width: isHovering ? 52 : 32,
-          height: isHovering ? 52 : 32,
+          width: isHovering ? 40 : 26,
+          height: isHovering ? 40 : 26,
           opacity: isVisible ? 1 : 0,
-          backgroundColor: isHovering ? "rgba(92,107,46,0.08)" : "transparent",
-          transition: "width 0.25s ease, height 0.25s ease, background-color 0.2s ease, opacity 0.3s ease",
+          backgroundColor: isHovering
+            ? "rgba(168,71,39,0.06)"
+            : "transparent",
+          transition:
+            "width 0.22s ease, height 0.22s ease, background-color 0.2s ease, opacity 0.3s ease",
         }}
       />
       {/* Inner dot */}
       <motion.div
-        ref={dotRef}
+        aria-hidden="true"
         className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full bg-accent-primary"
         style={{
           x: dotX,
           y: dotY,
           translateX: "-50%",
           translateY: "-50%",
-          width: isHovering ? 6 : 5,
-          height: isHovering ? 6 : 5,
+          width: isHovering ? 5 : 4,
+          height: isHovering ? 5 : 4,
           opacity: isVisible ? 1 : 0,
-          transition: "width 0.2s ease, height 0.2s ease, opacity 0.3s ease",
+          transition:
+            "width 0.2s ease, height 0.2s ease, opacity 0.3s ease",
         }}
       />
     </>

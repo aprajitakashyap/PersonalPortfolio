@@ -1,115 +1,72 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
-import { Section } from "@/components/common/Section";
 import { SocialLinks } from "@/components/common/SocialLinks";
+import { TechMarquee } from "@/components/sections/TechMarquee";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/personal";
-import { cn } from "@/lib/utils";
+
+const HERO_IMAGE_WIDTHS = [360, 480, 640, 720] as const;
+const HERO_IMAGE_SIZES = "(min-width: 1024px) 560px, (min-width: 640px) 480px, 100vw";
+const heroAvifSrcSet = HERO_IMAGE_WIDTHS.map(
+  (width) => `/images/hero-${width}.avif ${width}w`
+).join(", ");
+const heroWebpSrcSet = HERO_IMAGE_WIDTHS.map(
+  (width) => `/images/hero-${width}.webp ${width}w`
+).join(", ");
+
+const stats = [
+  { value: "2", label: "Internships" },
+  { value: "2", label: "Projects" },
+  { value: "1", label: "Publication" },
+  { value: "8.63", label: "CGPA / 10" },
+];
 
 export const Hero = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const availabilityText = personalInfo.availability ?? personalInfo.location;
-  const headlineMatch = personalInfo.headline.match(/^(.*?)(\sbuilding.*)$/i);
-  const headlineLead = headlineMatch?.[1] ?? personalInfo.headline;
-  const headlineAccent = headlineMatch?.[2]?.trimStart();
-
-  const containerVariants = {
-    hidden: { opacity: 1 },
-    visible: {
-      opacity: 1,
-      transition: prefersReducedMotion
-        ? {}
-        : {
-            staggerChildren: 0.08,
-            delayChildren: 0.02,
-          },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 1,
-      y: 0,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: prefersReducedMotion
-        ? {}
-        : {
-            duration: 0.35,
-            ease: "easeOut" as const,
-          },
-    },
-  };
+  const [firstName, ...rest] = personalInfo.name.split(" ");
+  const lastName = rest.join(" ");
 
   return (
-    <Section id="home" className="flex min-h-[calc(100vh-5rem)] items-center pt-8 pb-12 overflow-visible md:pt-10 lg:pt-0">
+    <section id="home" className="relative overflow-hidden">
       <Container>
-        <motion.div
-          className="relative flex flex-col lg:block"
-          variants={containerVariants}
-          initial={false}
-          animate="visible"
-        >
-          <motion.div
-            className="relative z-10 flex w-full flex-col items-center text-center lg:w-[60%] lg:items-start lg:text-left"
-            variants={containerVariants}
-            initial={false}
-          >
-            <motion.div variants={itemVariants} className="w-full">
-              <div className="max-w-2xl space-y-3 sm:space-y-4">
-                <p className="font-[family-name:var(--font-outfit)] text-lg font-light italic text-accent-secondary/80 sm:text-xl">
-                  {personalInfo.greeting}
-                </p>
-                <p className="font-[family-name:var(--font-outfit)] text-[2.9rem] font-semibold italic leading-[1.0] tracking-[-0.025em] text-text-primary sm:text-5xl lg:text-[3.7rem]">
-                  {personalInfo.name}
-                </p>
-              </div>
-            </motion.div>
-            <motion.h1
-              variants={itemVariants}
-              className="mt-8 max-w-4xl font-[family-name:var(--font-outfit)] text-[2.65rem] font-bold italic leading-[1.05] tracking-[-0.03em] text-text-primary sm:mt-10 sm:text-5xl lg:mt-12 lg:text-[4rem]"
-            >
-              <span className="block sm:inline">{headlineLead}</span>
-              {headlineAccent ? (
-                <>
-                  {" "}
-                  <span className="mt-2 block bg-gradient-to-r from-[#5C6B2E] via-[#7A8C44] to-[#96A855] bg-clip-text text-transparent sm:mt-0 sm:inline">
-                    {headlineAccent}
-                  </span>
-                </>
-              ) : null}
-            </motion.h1>
-            <div className="mt-8 max-w-[540px] space-y-3 sm:mt-10 sm:space-y-4">
-              {personalInfo.intro.map((paragraph) => (
-                <motion.p
-                  key={paragraph}
-                  variants={itemVariants}
-                  className="text-base leading-7 text-text-secondary sm:text-lg"
-                >
-                  {paragraph}
-                </motion.p>
-              ))}
+        <div className="grid gap-10 pt-10 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-8 lg:pt-14 lg:pb-16">
+          {/* Editorial intro */}
+          <div className="relative z-10">
+            <div className="flex items-center gap-3 font-geist text-[0.62rem] font-medium uppercase tracking-[0.24em] text-text-muted">
+              <span className="h-px w-10 bg-accent-primary/50" aria-hidden="true" />
+              <span className="text-accent-primary">01</span>
+              <span>Introduction</span>
             </div>
-            <motion.div
-              variants={itemVariants}
-              className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:mt-10 lg:justify-start"
-            >
+
+            <p className="mt-8 font-[family-name:var(--font-cormorant)] text-2xl font-semibold italic text-accent-secondary sm:text-3xl">
+              {personalInfo.greeting}
+            </p>
+
+            <h1 className="mt-2 font-[family-name:var(--font-cormorant)] text-[clamp(3.4rem,8.5vw,7.2rem)] font-bold italic leading-[0.88] tracking-[-0.03em] text-text-primary">
+              <span className="block">{firstName}</span>
+              <span className="block text-accent-primary">{lastName}</span>
+            </h1>
+
+            <p className="mt-8 max-w-xl font-[family-name:var(--font-cormorant)] text-3xl font-semibold italic leading-[1.1] text-text-primary sm:text-4xl">
+              {personalInfo.headline}
+            </p>
+
+            <p className="mt-5 max-w-lg text-base leading-7 text-text-secondary">
+              {personalInfo.intro[0]}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
                 asChild
                 size="lg"
-                className="group h-11 rounded-md px-6 font-geist text-sm font-medium"
+                className="group h-11 rounded-full px-6 font-geist text-sm font-medium"
               >
                 <Link href="#projects">
-                  <span>{personalInfo.primaryCtaLabel}</span>
+                  Explore work
                   <ArrowDown
-                    className="transition-transform duration-200 ease-out motion-reduce:transform-none group-hover:translate-y-[3px] group-focus-visible:translate-y-[3px]"
+                    className="ml-1 h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
                     aria-hidden="true"
                   />
                 </Link>
@@ -118,55 +75,124 @@ export const Hero = () => {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-11 rounded-md border-border px-6 font-geist text-sm font-medium text-text-primary hover:bg-card"
+                className="h-11 rounded-full border-border px-6 font-geist text-sm font-medium text-text-primary hover:bg-card"
               >
-                <Link href={personalInfo.resumeUrl} target="_blank">
+                <Link href={personalInfo.resumeUrl}>
                   {personalInfo.secondaryCtaLabel}
                 </Link>
               </Button>
-            </motion.div>
-            <motion.div variants={itemVariants} className="mt-8 sm:mt-10">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent-primary/25 px-4 py-2 font-geist text-xs font-medium text-text-secondary">
+                <span
+                  className="h-2 w-2 animate-pulse rounded-full bg-accent-primary"
+                  aria-hidden="true"
+                />
+                {personalInfo.availability}
+              </span>
+            </div>
+
+            <div className="mt-8 flex items-center gap-5">
               <SocialLinks
-                linkClassName="text-[0.8rem] font-medium uppercase tracking-[0.16em] text-text-muted hover:text-accent-primary sm:text-sm"
+                linkClassName="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-text-muted hover:text-accent-primary"
               />
-            </motion.div>
-            {availabilityText ? (
-              <motion.div variants={itemVariants} className="mt-8 sm:mt-10">
-                <p className="inline-flex items-center gap-2.5 rounded-full border border-accent-primary/20 bg-gradient-to-r from-[#F7F5F0] to-[#EEF0E5] px-5 py-2.5 shadow-[0_2px_12px_rgba(92,107,46,0.08)]">
-                  <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-primary opacity-50" aria-hidden="true" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-primary" aria-hidden="true" />
-                  </span>
-                  <span
-                    className={cn(
-                      "font-[family-name:var(--font-cormorant)] text-base italic font-semibold text-text-secondary tracking-wide"
-                    )}
-                  >
-                    {availabilityText}
-                  </span>
-                </p>
-              </motion.div>
-            ) : null}
-          </motion.div>
-          <div
-            className="pointer-events-none relative z-0 mt-8 flex w-full justify-center mix-blend-multiply lg:absolute lg:-bottom-16 lg:-right-16 lg:mt-0 lg:block lg:w-[600px] xl:-bottom-24 xl:-right-32 xl:w-[750px] 2xl:-right-40 2xl:w-[850px]"
-          >
-            {/* Floating sketch portrait — absolute, bleeds off edge */}
-            <div className="relative w-full max-w-md select-none opacity-90 lg:max-w-none">
-              <Image
-                src={personalInfo.avatarUrl}
-                alt={`${personalInfo.name} professional photograph`}
-                width={920}
-                height={1150}
-                sizes="(min-width: 1536px) 850px, (min-width: 1280px) 750px, (min-width: 1024px) 600px, 100vw"
-                className="h-auto w-full object-contain object-bottom"
-                priority
-                fetchPriority="high"
-              />
+              <span className="hidden h-px flex-1 bg-border/60 sm:block" />
+              <a
+                href="#about"
+                className="group hidden items-center gap-2 font-geist text-[0.62rem] font-medium uppercase tracking-[0.18em] text-text-muted transition-colors hover:text-accent-primary sm:inline-flex"
+              >
+                Scroll
+                <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
+              </a>
             </div>
           </div>
-        </motion.div>
+
+          {/* Portrait plate */}
+          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+            <div
+              className="absolute -left-4 top-6 hidden h-[92%] w-full rounded-[2rem] border border-accent-primary/25 lg:block"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--card-border)] bg-[#FFF9F0] p-3 shadow-[0_24px_70px_rgba(168,71,39,0.18)]">
+              <link
+                rel="preload"
+                as="image"
+                type="image/avif"
+                href="/images/hero-720.avif"
+                imageSrcSet={heroAvifSrcSet}
+                imageSizes={HERO_IMAGE_SIZES}
+                fetchPriority="high"
+              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={heroAvifSrcSet}
+                  sizes={HERO_IMAGE_SIZES}
+                />
+                <source
+                  type="image/webp"
+                  srcSet={heroWebpSrcSet}
+                  sizes={HERO_IMAGE_SIZES}
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/hero-720.webp"
+                  srcSet={heroWebpSrcSet}
+                  sizes={HERO_IMAGE_SIZES}
+                  alt={`${personalInfo.name} professional photograph`}
+                  width={755}
+                  height={800}
+                  className="h-auto w-full rounded-[1.4rem] object-contain object-bottom"
+                  style={{ filter: "sepia(0.2) saturate(0.95) contrast(1.02)" }}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
+
+              <div className="absolute left-6 top-6 rounded-full bg-[#FFF9F0]/90 px-3 py-1 font-geist text-[0.55rem] font-medium uppercase tracking-[0.2em] text-text-secondary backdrop-blur">
+                Portrait / 2026
+              </div>
+
+              <div className="absolute inset-x-6 bottom-5">
+                <span className="font-[family-name:var(--font-cormorant)] text-lg font-semibold italic text-text-primary">
+                  Based in {personalInfo.location}
+                </span>
+              </div>
+            </div>
+
+            <div className="absolute -bottom-5 -right-3 hidden rotate-3 rounded-xl border border-[var(--card-border)] bg-card px-4 py-2 shadow-[0_8px_24px_rgba(168,71,39,0.14)] lg:block">
+              <p className="font-geist text-[0.52rem] font-medium uppercase tracking-[0.2em] text-text-muted">
+                Currently
+              </p>
+              <p className="mt-0.5 font-[family-name:var(--font-cormorant)] text-lg font-semibold italic text-text-primary">
+                B.Tech CSE · UPES
+              </p>
+            </div>
+
+            <a
+              href="#contact"
+              className="mt-5 inline-flex items-center gap-2 font-geist text-[0.62rem] font-medium uppercase tracking-[0.18em] text-text-muted transition-colors hover:text-accent-primary lg:absolute lg:-bottom-14 lg:right-0 lg:mt-0"
+            >
+              Start a conversation
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        {/* At-a-glance stats */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border/70 py-8 sm:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex items-baseline gap-2">
+              <span className="font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-none text-accent-primary">
+                {stat.value}
+              </span>
+              <span className="font-geist text-[0.6rem] font-medium uppercase tracking-[0.18em] text-text-muted">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
       </Container>
-    </Section>
+
+      <TechMarquee />
+    </section>
   );
 };

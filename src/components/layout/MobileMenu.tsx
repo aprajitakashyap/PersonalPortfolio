@@ -1,8 +1,11 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Container } from "@/components/common/Container";
+import { SocialLinks } from "@/components/common/SocialLinks";
+import { personalInfo } from "@/data/personal";
 import type { NavItem } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
@@ -32,36 +35,37 @@ export function MobileMenu({
   return (
     <div
       id="mobile-menu"
-      className="fixed inset-0 z-50 lg:hidden"
+      className="fixed inset-0 z-50 overflow-y-auto bg-background/95 backdrop-blur-xl lg:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
     >
-      <button
-        type="button"
-        className="absolute inset-0 bg-text-primary/45 backdrop-blur-md"
-        aria-label="Close navigation menu"
-        onClick={onClose}
-      />
-      <div className="absolute inset-x-5 top-5 rounded-[1.5rem] border border-border bg-card p-5 shadow-xl">
+      <Container className="flex min-h-full flex-col py-6">
         <div className="flex items-center justify-between">
-          <span className="font-geist text-lg font-semibold tracking-[-0.04em] text-text-primary">
-            Navigation
-          </span>
+          <div>
+            <p className="font-[family-name:var(--font-cormorant)] text-xl font-bold italic text-text-primary">
+              {personalInfo.name}
+            </p>
+            <p className="mt-1 font-geist text-[0.58rem] font-medium uppercase tracking-[0.22em] text-text-muted">
+              Navigation
+            </p>
+          </div>
+
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="h-10 w-10 rounded-full text-text-secondary"
+            className="h-10 w-10 rounded-full text-text-primary"
             onClick={onClose}
             aria-label="Close navigation menu"
           >
             <X aria-hidden="true" />
           </Button>
         </div>
-        <nav aria-label="Mobile primary navigation" className="mt-8">
-          <ul className="space-y-2">
-            {navItems.map((item) => {
+
+        <nav aria-label="Mobile primary navigation" className="mt-10 flex-1">
+          <ul className="border-t border-border/60">
+            {navItems.map((item, index) => {
               const isActive = activeSection === item.href;
 
               return (
@@ -69,8 +73,8 @@ export function MobileMenu({
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex min-h-12 items-center justify-between rounded-xl px-4 py-3 font-geist text-base font-medium text-text-secondary transition-colors duration-150 hover:bg-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                      isActive && "bg-secondary text-text-primary"
+                      "group flex items-center justify-between gap-4 border-b border-border/60 py-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary",
+                      isActive ? "text-text-primary" : "text-text-secondary"
                     )}
                     aria-current={isActive ? "page" : undefined}
                     onClick={(event) => {
@@ -78,12 +82,16 @@ export function MobileMenu({
                       onNavigate(item.href);
                     }}
                   >
-                    <span>{item.label}</span>
-                    <span
-                      className={cn(
-                        "h-2 w-2 rounded-full bg-transparent transition-colors duration-150",
-                        isActive && "bg-accent-primary"
-                      )}
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-geist text-[0.58rem] font-medium tracking-[0.18em] text-accent-primary/70">
+                        0{index + 1}
+                      </span>
+                      <span className="font-[family-name:var(--font-cormorant)] text-3xl font-bold italic leading-none">
+                        {item.label}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-5 w-5 shrink-0 text-accent-primary/40 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-primary"
                       aria-hidden="true"
                     />
                   </Link>
@@ -91,16 +99,30 @@ export function MobileMenu({
               );
             })}
           </ul>
-          <Button
-            asChild
-            className="mt-8 h-11 w-full rounded-md font-geist text-sm font-medium"
-          >
-            <Link href={resumeUrl} target="_blank" rel="noreferrer">
-              {resumeLabel}
-            </Link>
-          </Button>
         </nav>
-      </div>
+
+        <div className="mt-8 space-y-4">
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="flex items-center gap-2 font-geist text-sm text-text-secondary transition-colors hover:text-accent-primary"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            {personalInfo.email}
+          </a>
+          <p className="flex items-center gap-2 font-geist text-sm text-text-secondary">
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+            {personalInfo.location}
+          </p>
+
+          <SocialLinks
+            linkClassName="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-text-muted hover:text-accent-primary"
+          />
+
+          <Button asChild className="mt-2 h-11 w-full rounded-full font-geist text-sm font-medium">
+            <Link href={resumeUrl}>{resumeLabel}</Link>
+          </Button>
+        </div>
+      </Container>
     </div>
   );
 }

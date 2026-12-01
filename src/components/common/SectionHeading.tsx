@@ -28,7 +28,7 @@ export function SectionHeading({
       {label ? (
         <p
           className={cn(
-            "font-geist text-sm font-medium uppercase tracking-[0.14em] text-accent-secondary",
+            "font-geist text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-accent-primary sm:text-xs",
             labelClassName
           )}
         >
@@ -37,7 +37,7 @@ export function SectionHeading({
       ) : null}
       <TitleTag
         className={cn(
-          "font-geist text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl",
+          "text-balance font-[family-name:var(--font-cormorant)] text-4xl font-bold italic leading-[1.05] tracking-[-0.02em] text-text-primary sm:text-5xl",
           titleClassName
         )}
       >

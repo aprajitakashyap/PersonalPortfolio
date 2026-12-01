@@ -8,11 +8,15 @@ export const socialConfig = {
   links: [
     {
       name: "GitHub",
-      url: "https://github.com/yourusername",
+      url: "https://github.com/aprajitakashyap",
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com/in/yourusername",
+      url: "https://linkedin.com/in/aprajitakashyap",
+    },
+    {
+      name: "Email",
+      url: "mailto:aprajitaworks@gmail.com",
     },
   ] satisfies SocialItem[],
 };

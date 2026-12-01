@@ -1,9 +1,11 @@
-// default open-next.config.ts file created by @opennextjs/cloudflare
+// OpenNext Cloudflare configuration.
+// This site is fully static, so the build-time static-assets incremental cache
+// is enough. Cache interception avoids booting the Next server and its page JS
+// on cache hits, which cuts cold-start latency for prerendered routes.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-// import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
 export default defineCloudflareConfig({
-	// For best results consider enabling R2 caching
-	// See https://opennext.js.org/cloudflare/caching for more details
-	// incrementalCache: r2IncrementalCache
+	incrementalCache: staticAssetsIncrementalCache,
+	enableCacheInterception: true,
 });

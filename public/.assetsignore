@@ -1,2 +1,22 @@
-# Override gitignore for static assets upload.
-# This file is empty to ensure all public assets (including gitignored webp images) are deployed.
+# Files that should NOT be uploaded to Cloudflare Workers Static Assets.
+# Keep the deployed footprint small and avoid leaking source artwork or the
+# private resume (it is shared on request instead).
+.DS_Store
+**/.DS_Store
+
+# Unoptimized source artwork (the .webp versions are deployed instead)
+images/*.png
+images/*.jpg
+images/*.jpeg
+projects/*.png
+projects/*.jpg
+projects/*.jpeg
+
+# Alternate portrait drafts that no component references
+images/avatar.webp
+images/avatar-jpg.webp
+images/myPhoto.webp
+
+# Resume is intentionally request-only
+resume.pdf
+resume/

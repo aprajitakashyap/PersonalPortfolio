@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Home, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 export default function NotFound() {
   return (

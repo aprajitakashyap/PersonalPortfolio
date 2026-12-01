@@ -40,13 +40,17 @@ coverage
 .cache
 .turbo
 /docs
-# Ignore personal images completely to keep them offline
-public/images/
-# Ignore project images completely
-public/projects/
-# Ignore resume files completely
+# Ignore raw unoptimized images and private source files
+public/images/*.png
+public/images/*.jpg
+public/images/*.jpeg
+public/projects/*.png
 public/resume.pdf
 public/resume/
+
+# Track production optimized webp assets for Cloudflare deployment
+!public/images/*.webp
+!public/projects/*.webp
 /docs/design
 /docs/product
 # OpenNext

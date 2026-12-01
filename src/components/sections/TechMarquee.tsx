@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import { techMarqueeItems } from "@/data/technologies";
 import { Container } from "@/components/common/Container";
 import { cn } from "@/lib/utils";
@@ -40,6 +40,7 @@ export function TechMarquee({
     <div
       ref={ref}
       className={cn("overflow-hidden border-y border-border/60 bg-secondary/20 py-5", className)}
+      role="region"
       aria-label="Technologies I work with"
     >
       {prefersReducedMotion ? (
@@ -50,7 +51,6 @@ export function TechMarquee({
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.4 }}
             className="flex flex-wrap justify-center gap-3"
-            aria-label="Technologies"
           >
             {items.map((name) => (
               <span
